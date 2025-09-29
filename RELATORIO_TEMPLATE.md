@@ -111,16 +111,17 @@ O speedup é o tempo do teste com 1 worker dividido pelo tempo com 4 workers.
 
 | Teste | 1 Worker | 2 Workers | 4 Workers | Speedup (4w) |
 |-------|----------|-----------|-----------|--------------|
-|  ___s | ________s| ________s | ________s | ___________s |
+|  1    | 0m3.100s | 0m2.830s  | 0m3.098s  | 1.00x        |
 
 **O speedup foi linear? Por quê?**
-[Analise se dobrar workers realmente dobrou a velocidade e explique o overhead de criar processos]
+Não foi linar, apesar do aumento de workers, o tempo seguiu o mesmo em comparação do teste com 1w e com 4w. Isso se deve pela
+geração de overhead que acontece pela criação e gerenciamento de múltiplos processos/threads.
 
 ---
 
 ## 5. Desafios e Aprendizados
 **Qual foi o maior desafio técnico que você enfrentou?**
-[Descreva um problema e como resolveu. Ex: "Tive dificuldade com o incremento de senha, mas resolvi tratando-o como um contador em base variável"]
+O maior desafio foi na hora de controlar os vetores de workers e PID, foi mais uma confusão de sintaxe do que uma complicação lógica mesmo. Quando encontramos a sintaxe correta deu tudo certo. 
 
 ---
 
@@ -140,7 +141,7 @@ time ./coordinator "5d41402abc4b2a76b9719d911017c592" 5 "abcdefghijklmnopqrstuvw
 ---
 
 **Checklist de Entrega:**
-- [ ] Código compila sem erros
-- [ ] Todos os TODOs foram implementados
-- [ ] Testes passam no `./tests/simple_test.sh`
-- [ ] Relatório preenchido
+- [x ] Código compila sem erros
+- [x ] Todos os TODOs foram implementados
+- [x ] Testes passam no `./tests/simple_test.sh`
+- [x ] Relatório preenchido
